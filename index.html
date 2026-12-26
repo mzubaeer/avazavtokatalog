@@ -103,6 +103,7 @@ body.tg{background:var(--bg)}
 .banner svg{width:30px;height:30px;color:var(--acc);flex:none}
 button.banner{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}.banner span{flex:1;min-width:0}.go{font-style:normal;color:var(--muted);font-size:22px;line-height:1}
 .regs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.regs .chip{height:42px;border-radius:21px}
+.addn{height:46px;padding:0;border:0;background:transparent;color:var(--acc);font:inherit;font-weight:600;font-size:15px;margin-top:6px}
 .dlvr{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;padding:8px 14px;font-size:16px;display:flex;align-items:center;gap:10px;text-align:left}.dlvr span{flex:1;min-width:0}.dlvr svg{width:22px;height:22px;color:var(--acc);flex:none}
 .banner b{display:block;font-size:15px}.banner small{color:var(--muted);font-size:13px}
 </style>
@@ -315,7 +316,7 @@ const W={
  myCar:['Mening mashinam','Моя машина'],change:['oʻzgartirish','изменить'],
  search:['Detal nomi yoki artikul','Название детали или артикул'],
  cats:['Boʻlimlar','Разделы'],newA:['Yangi kelganlar','Новинки'],all:['Hammasi','Все'],seeAll:['Barchasi','Все'],
- deliv:['Oʻzbekiston boʻylab yetkazib berish','Доставка по всему Узбекистану'],delivS:['Qayerga yetkazishni tanlang','Выберите, куда доставить'],dlvT:['Qayerga yetkazamiz?','Куда доставить?'],dlvP:['Hududni tanlang. Narx va muddatni menejer telefonda aytadi.','Выберите область. Цену и срок менеджер скажет по телефону.'],dlvA:['Tuman yoki manzil (ixtiyoriy)','Район или адрес (необязательно)'],dlvPh:['Masalan: Urgut tumani','Например: Ургутский район'],dlvL:['Yetkazib berish','Доставка'],dlvTo:['Yetkazamiz','Доставим'],dlvNo:['Yetkazib berish kerak emas','Доставка не нужна'],dlvOk:['Saqlash','Сохранить'],dlvNeed:['Hududni tanlang','Выберите область'],dlvTk:['Toshkent shahri boʻylab shu kuni','По городу Ташкенту в тот же день'],
+ deliv:['Oʻzbekiston boʻylab yetkazib berish','Доставка по всему Узбекистану'],delivS:['Qayerga yetkazishni tanlang','Выберите, куда доставить'],dlvT:['Qayerga yetkazamiz?','Куда доставить?'],dlvP:['Hududni tanlang. Narx va muddatni menejer telefonda aytadi.','Выберите область. Цену и срок менеджер скажет по телефону.'],dlvA:['Tuman yoki manzil (ixtiyoriy)','Район или адрес (необязательно)'],dlvPh:['Masalan: Urgut tumani','Например: Ургутский район'],addNote:['+ Izoh qoʻshish','+ Добавить комментарий'],dlvL:['Yetkazib berish','Доставка'],dlvTo:['Yetkazamiz','Доставим'],dlvNo:['Yetkazib berish kerak emas','Доставка не нужна'],dlvOk:['Saqlash','Сохранить'],dlvNeed:['Hududni tanlang','Выберите область'],dlvTk:['Toshkent shahri boʻylab shu kuni','По городу Ташкенту в тот же день'],
  home:['Bosh sahifa','Главная'],catalog:['Katalog','Каталог'],orders:['Buyurtmalar','Заказы'],contact:['Aloqa','Контакты'],
  universal:['Barcha elektromobillar','Все электромобили'],
  ok:['Bor','В наличии'],low:['Oxirgi donalar','Последние штуки'],ord:['Buyurtma asosida','Под заказ'],
@@ -672,7 +673,7 @@ applyTheme();document.documentElement.lang=lang;
 let TG=null;
 function haptic(k){try{TG&&TG.HapticFeedback&&(k?TG.HapticFeedback.notificationOccurred(k):TG.HapticFeedback.impactOccurred('light'))}catch(e){}}
 function toast(x){haptic();const el=$('#toast');el.textContent=x;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,2400)}
-function openSheet(html,bind){const bg=$('#sheetbg'),sh=$('#sheet');sh.innerHTML=html;bg.hidden=sh.hidden=false;bg.onclick=closeSheet;sh.scrollTop=0;bind&&bind()}
+function openSheet(html,bind){const bg=$('#sheetbg'),sh=$('#sheet');sh.oninput=null;sh.innerHTML=html;bg.hidden=sh.hidden=false;bg.onclick=closeSheet;sh.scrollTop=0;bind&&bind()}
 function closeSheet(){$('#sheetbg').hidden=$('#sheet').hidden=true}
 
 function header(){
@@ -798,6 +799,11 @@ function orderSheet(p){
  const u=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user;
  let mem={};try{mem=JSON.parse(localStorage.getItem('cat-me')||'{}')}catch(e){}
  const f={name:orderSheet.nm||mem.n||(u?[u.first_name,u.last_name].filter(Boolean).join(' '):''),phone:orderSheet.ph||mem.p||'+998 ',qty:1,note:''};
+ // yozib tugatilmagan ariza yoʻqolmaydi (1 kun)
+ const DK='cat-draft',dp=p?p.id:0;
+ try{const d=JSON.parse(localStorage.getItem(DK)||'null');if(d&&d.p===dp&&Date.now()-d.at<864e5){f.name=String(d.n||f.name);f.phone=String(d.t||f.phone);f.qty=Math.min(10000,Math.max(1,+d.q||1));f.note=String(d.o||'').slice(0,1000)}}catch(e){}
+ const keep=()=>save(DK,JSON.stringify({p:dp,n:f.name,t:f.phone,q:f.qty,o:f.note,at:Date.now()}));
+ let showNote=!p||!!f.note;
  const draw=()=>openSheet(`<h3>${p?t(noP()?'ask':'orderT'):t('reqPart')}</h3><p>${t(noP()?'askS':'orderS')}</p>
   ${p?`<div class="mini"><span class="th" style="${artBg(p)}">${art(p)}</span><span style="flex:1"><b>${esc(pn(p))}</b><small>${[p.sku?esc(p.sku):'',showP(p)?num(p.price)+' '+t('cur'):noP()?'':t('ask')].filter(Boolean).join(' · ')}</small></span></div>`:''}
   <div class="f">
@@ -805,14 +811,15 @@ function orderSheet(p){
    <label for="op">${t('phoneL')}</label><input id="op" value="${esc(f.phone)}" inputmode="tel" autocomplete="tel">
    ${p?`<label for="qv">${t(noP()?'askN':'qty')}</label><div class="qrow"><div class="step"><button type="button" id="qm" aria-label="−">−</button><input id="qv" value="${f.qty}" inputmode="numeric" maxlength="5"><button type="button" id="qp" aria-label="+">+</button></div>${[5,10,50].map(n=>`<button type="button" class="chip" data-q="${n}">${n}</button>`).join('')}</div>`:''}
    <label>${t('dlvL')}</label><button type="button" class="dlvr" id="odl">${I.truck}<span>${dlv?esc(dlvText(lang)):t('dlvNeed')}</span><i class="go">›</i></button>
-   <label for="ot">${p?t('note'):t('detail')}</label><textarea id="ot" placeholder="${p?t('notePh'):t('partPh')}">${esc(f.note)}</textarea>
+   ${showNote?`<label for="ot">${p?t('note'):t('detail')}</label><textarea id="ot" placeholder="${p?t('notePh'):t('partPh')}">${esc(f.note)}</textarea>`:`<button type="button" class="addn" id="an">${t('addNote')}</button>`}
   </div>
   <button class="btn pri full" id="snd" style="margin-top:16px">${t('send')}</button>`,()=>{
+  $('#sheet').oninput=keep;const an=$('#an');if(an)an.onclick=()=>{showNote=true;draw();$('#ot').focus()};
   $('#on').oninput=e=>{f.name=e.target.value;e.target.classList.remove('err')};
   $('#op').oninput=e=>{f.phone=e.target.value;e.target.classList.remove('err')};
-  $('#ot').oninput=e=>{f.note=e.target.value};
+  if($('#ot'))$('#ot').oninput=e=>{f.note=e.target.value};
   $('#odl').onclick=()=>dlvSheet(draw);
-  if(p){const Q=$('#qv'),sq=n=>{f.qty=Math.min(10000,Math.max(1,n||1));Q.value=f.qty};$('#qm').onclick=()=>sq(f.qty-1);$('#qp').onclick=()=>sq(f.qty+1);Q.onfocus=()=>Q.select();Q.oninput=()=>{Q.value=Q.value.replace(/\D/g,'');f.qty=Math.min(10000,Math.max(1,+Q.value||1))};Q.onblur=()=>{Q.value=f.qty};$('#sheet').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>sq(+b.dataset.q))}
+  if(p){const Q=$('#qv'),sq=n=>{f.qty=Math.min(10000,Math.max(1,n||1));Q.value=f.qty;keep()};$('#qm').onclick=()=>sq(f.qty-1);$('#qp').onclick=()=>sq(f.qty+1);Q.onfocus=()=>Q.select();Q.oninput=()=>{Q.value=Q.value.replace(/\D/g,'');f.qty=Math.min(10000,Math.max(1,+Q.value||1))};Q.onblur=()=>{Q.value=f.qty};$('#sheet').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>sq(+b.dataset.q))}
   $('#snd').onclick=()=>{
    if(!f.name.trim()){$('#on').classList.add('err');toast(t('needName'));return}
    if(f.phone.replace(/\D/g,'').length<12){$('#op').classList.add('err');toast(t('needPhone'));return}
@@ -825,7 +832,7 @@ function orderSheet(p){
    fetchT(API()+'orders',{method:'POST',headers:{...hdrs(),Prefer:'return=minimal'},body:JSON.stringify(body)},20000).then(async r=>{if(!r.ok&&r.status!==409){let m='';try{m=(await r.json()).message||''}catch(x){}throw new Error(m||r.status)}
     orders.unshift({tok,st:'new',pid:p?p.id:null,pname:p?{uz:p.uz,ru:p.ru}:null,cat:p?p.cat:null,qty:o.qty,note:o.note,at:o.at});
     try{localStorage.setItem('cat-orders',JSON.stringify(orders.slice(0,30)))}catch(e){}
-    haptic('success');sent(o)}).catch(er=>{btn.disabled=false;btn.textContent=t('send');haptic('error');const m=String(er&&er.message||'');toast(t(m.includes('rate_limit')?'rateErr':m.includes('product_unavailable')?'goneErr':m.includes('bad_phone')?'phoneErr':'sendErr'))});
+    save(DK,null);haptic('success');sent(o)}).catch(er=>{btn.disabled=false;btn.textContent=t('send');haptic('error');const m=String(er&&er.message||'');toast(t(m.includes('rate_limit')?'rateErr':m.includes('product_unavailable')?'goneErr':m.includes('bad_phone')?'phoneErr':'sendErr'))});
   }});
  draw();
 }
