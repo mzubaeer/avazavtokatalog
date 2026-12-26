@@ -11,7 +11,7 @@
 <link rel="dns-prefetch" href="https://fotpivhspeczgtkqvmkx.supabase.co">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800;900&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE everyday shopping tool for car owners, shown as a shipped Telegram Mini App
    IDEA the shop's Telegram channel turned into a browsable parts counter
@@ -248,6 +248,22 @@ button.banner{width:100%;text-align:left;color:inherit;font:inherit;cursor:point
 .seg button{border:0;background:transparent;height:40px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted)}
 .seg button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 </style>
+<style>
+/* Yashil bosh sahifa: bitta mashina, bosilgan detal oq boʻladi */
+.g5{background:#1f5c33}.g5 .hd{display:none}.g5 .scr{overflow:hidden}
+.g5 .tabs{background:#174826;border-top-color:transparent}.g5 .tab{color:#b9d9c4}.g5 .tab.on{color:#fff}.g5 .tab i{background:#fff;color:#0c3a1e}
+.k5{position:relative;width:100%;height:100%;overflow:hidden;overflow:clip;background:#2a7a43;color:#fff}
+.k5 img{position:absolute;max-width:none;transition:opacity .28s;pointer-events:none;user-select:none;-webkit-user-select:none}
+.k5t{position:absolute;left:20px;right:12px;top:10px;height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:600}
+.k5 button{border:0;background:transparent;color:#fff;font-weight:500;font-size:16px;min-height:44px;padding:0 8px}
+.k5 h1{position:absolute;left:20px;right:20px;margin:0;font:800 80px/.88 'Sofia Sans Extra Condensed','Roboto Condensed','Arial Narrow',sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.k5d{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;padding:0!important;min-height:0!important;display:grid;place-items:center}
+.k5d i{width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.28)}
+.k5b{position:absolute;left:20px;right:20px;bottom:14px}
+.k5 .k5m{width:100%;height:56px;border-radius:28px;background:#fff;color:#0c3a1e;font-size:18px;font-weight:600}
+.k5r{display:flex;justify-content:space-between;gap:12px;margin:6px -8px 0}.k5r button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.k5r button:last-child{flex:none}
+.k5 :focus-visible{outline-color:#fff}
+</style>
 <script>
 {
 // ===== SOZLAMA: Supabase → Project Settings → API (Data API) =====
@@ -297,7 +313,7 @@ const W={
  delS:['Katalogdan va bazadan oʻchadi, rasmi ham. Vaqtincha yashirish uchun «Katalogda koʻrsatish»ni oʻchiring.','Товар и фото удалятся из каталога и базы. Чтобы скрыть временно, выключите «Показывать в каталоге».'],
  yesDel:['Ha, oʻchirish','Да, удалить'],deletedT:['Mahsulot oʻchirildi','Товар удалён'],editL:['Tahrirlash','Изменить'],
  schemaT:['Mashinada tanlang','Выберите на машине'],schemaS:['Nuqtaga bosing — oʻsha joydagi detallar chiqadi','Нажмите на точку — покажем детали для этого места'],
- z_front:['Old qism','Перед'],z_rear:['Orqa qism','Зад'],z_side:['Kuzov va eshiklar','Кузов и двери'],z_wheel:['Gʻildirak va tormoz','Колёса и тормоза'],z_interior:['Salon','Салон'],z_under:['Batareya va elektrika','Батарея и электрика'],z_fb:['Old bamper','Передний бампер'],z_rb:['Orqa bamper','Задний бампер'],z_hl:['Old fara','Передняя фара'],z_tl:['Orqa fara','Задний фонарь'],z_hood:['Kapot','Капот'],z_fd:['Old eshik','Передняя дверь'],z_rd:['Orqa eshik','Задняя дверь'],z_fen:['Old qanot','Переднее крыло'],z_mir:['Yon koʻzgu','Зеркало'],z_wh:['Gʻildirak va disk','Колесо и диск'],z_tg:['Bagaj qopqogʻi','Крышка багажника'],z_ws:['Old oyna','Лобовое стекло'],none3:['Soʻrang, topib beramiz','Спросите, мы найдём'],ask3:['Soʻrash','Спросить'],
+ z_front:['Old qism','Перед'],z_rear:['Orqa qism','Зад'],z_side:['Kuzov va eshiklar','Кузов и двери'],z_wheel:['Gʻildirak va tormoz','Колёса и тормоза'],z_interior:['Salon','Салон'],z_under:['Batareya va elektrika','Батарея и электрика'],z_fb:['Old bamper','Передний бампер'],z_rb:['Orqa bamper','Задний бампер'],z_hl:['Old fara','Передняя фара'],z_tl:['Orqa fara','Задний фонарь'],z_hood:['Kapot','Капот'],z_fd:['Old eshik','Передняя дверь'],z_rd:['Orqa eshik','Задняя дверь'],z_fen:['Old qanot','Переднее крыло'],z_mir:['Yon koʻzgu','Зеркало'],z_wh:['Gʻildirak va disk','Колесо и диск'],z_tg:['Bagaj qopqogʻi','Крышка багажника'],z_ws:['Old oyna','Лобовое стекло'],none3:['Soʻrang, topib beramiz','Спросите, мы найдём'],ask3:['Soʻrash','Спросить'],k_q:['Qaysi detal kerak?','Какая деталь нужна?'],k_rear:['Orqa tomonini koʻrish','Посмотреть сзади'],k_front:['Old tomonini koʻrish','Посмотреть спереди'],k_oth:['Boshqa detal','Другая деталь'],k_all:['Butun mashina','Вся машина'],k_next:['Keyingi detal','Следующая'],k_see:['Koʻrish: {0} ta','Посмотреть: {0} шт.'],
  zoneL:['Mashinadagi joyi','Место на машине'],zoneAuto:['Avto','Авто'],zoneHint:['«Avto» — boʻlimga qarab aniqlanadi','«Авто» — определяется по разделу'],
  removeL:['Oʻchirish','Удалить'],removedT:['Roʻyxatdan oʻchirildi','Удалено из списка'],
  cancel:['Bekor qilish','Отменить'],cancelQ:['Arizani bekor qilasizmi?','Отменить заявку?'],cancelS:['Menejer bu ariza bekor qilinganini koʻradi','Менеджер увидит, что заявка отменена'],yesCancel:['Ha, bekor qilish','Да, отменить'],noBtn:['Yoʻq','Нет'],
@@ -725,7 +741,7 @@ function header(){
  if(back)$('#hback').onclick=goBack;
  $('#lng').onclick=()=>{lang=lang==='uz'?'ru':'uz';save('cat-lang',lang);document.documentElement.lang=lang;render();toast(t('langT'))};
  $('#thm').onclick=()=>{theme=mode()==='dark'?'light':'dark';save('cat-theme',theme);applyTheme();render()};
- if(TG){try{back?TG.BackButton.show():TG.BackButton.hide();const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();TG.setHeaderColor(bg);TG.setBackgroundColor(bg)}catch(e){}}
+ if(TG){try{back?TG.BackButton.show():TG.BackButton.hide();const bg=YANGI&&view==='home'?'#1f5c33':getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();TG.setHeaderColor(bg);TG.setBackgroundColor(bg)}catch(e){}}
 }
 
 function tabs(){
@@ -742,7 +758,45 @@ function carBtn(){
 function card(p){return `<button class="pc" data-id="${p.id}"><span class="im" style="${artBg(p)}">${art(p)}${p.nw?`<span class="new">${t('newL')}</span>`:''}</span><span class="bd"><b>${esc(pn(p))}</b><small>${esc(p.m.length?p.m.join(', '):t('universal'))}</small>${avb(p)}${price(p)}</span></button>`}
 function bindCards(){scr.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openProduct(+b.dataset.id))}
 
+// ================= YASHIL BOSH SAHIFA =================
+// Eski koʻrinish: manzilga ?eski=1 qoʻshing yoki YANGI=false qiling
+const YANGI=!/[?&]eski=1/.test(location.search);
+const Scene=(()=>{
+ const F=[['fb',50,486],['hl',64,446],['hood',116,404],['ws',160,370],['mir',194,412],['fen',152,440],['wh',138,484],['fd',222,452],['rd',282,424]],B=[['rb',50,488],['tl',74,444],['tg',52,402]],ALL=[...F,...B];
+ const src=n=>'m-'+n+'.webp',NV=navigator,slow=(NV.connection&&(NV.connection.saveData||/2g/.test(NV.connection.effectiveType||'')))||matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let sel=null,rear=false,now=slow?'f0':'x0',busy=!slow,started=false,box=null;
+ const load=n=>new Promise(r=>{const i=new Image();i.onload=()=>r(true);i.onerror=()=>r(false);i.src=src(n)});
+ const place=()=>{if(!box||!box.isConnected)return;const W=box.clientWidth,H=box.clientHeight,k=Math.max(W/390,H/844),x=(W-390*k)/2,y=(H-844*k)*.33;
+  box.querySelectorAll('img').forEach(i=>{i.style.cssText+=`;left:${x}px;top:${y}px;width:${390*k}px;height:${844*k}px`});
+  box.querySelectorAll('.k5d').forEach(d=>{const a=ALL.find(z=>z[0]===d.dataset.k);d.style.left=x+a[1]*k+'px';d.style.top=y+a[2]*k+'px'});
+  const h=box.querySelector('h1');h.style.top=(H<700?56:76)+'px';let f=Math.round(Math.min(92,W*.236,H*.115));const fit=()=>{h.style.fontSize=f+'px'};fit();while(f>34&&(h.scrollWidth>h.clientWidth||h.offsetTop+h.offsetHeight>y+328*k)){f-=3;fit()}};
+ const img=(n,cut)=>{if(!box||!box.isConnected){now=n;return}const o=[...box.querySelectorAll('img')],i=new Image();i.alt='';i.src=src(n);now=n;
+  const put=()=>{if(now!==n)return;if(!cut)i.style.opacity=0;const l=o[o.length-1];l?l.after(i):box.prepend(i);place();if(!cut){i.offsetWidth;i.style.opacity=1}setTimeout(()=>o.forEach(x=>x.remove()),cut?0:300)};
+  i.decode?i.decode().then(put,put):(i.onload=put)};
+ async function intro(){if(started)return;started=true;
+  if(!slow){const N=[1,2,3,4,5,6,7,8].map(i=>'x'+i),ok=await Promise.race([Promise.all([load('x0'),load('f0'),...N.map(load)]).then(a=>a.every(Boolean)),new Promise(r=>setTimeout(()=>r(false),6000))]);
+   if(ok&&busy){await new Promise(r=>setTimeout(r,700));for(const n of N){if(!busy)break;img(n,true);await new Promise(r=>setTimeout(r,60))}}
+   if(busy){busy=false;img('f0',ok);ui()}}
+  for(const a of [...F,['b0'],...B])await load(a[0])}
+ const pick=(k)=>{busy=false;sel=k;if(k)rear=B.some(a=>a[0]===k);haptic();img(k||(rear?'b0':'f0'));ui()};
+ const cnt=k=>state==='ready'?P.filter(p=>fitsCar(p)&&inZone(p,k)).length:0;
+ function ui(){if(!box||!box.isConnected)return;const n=sel?cnt(sel):0,L=rear?B:F,nm=sel?t('z_'+sel):'';
+  box.querySelector('h1').textContent=(sel?nm:t('k_q')).replace(/ʻ/g,'‘');
+  box.querySelector('.k5h').innerHTML=sel||busy?'':L.map(a=>`<button class="k5d" data-k="${a[0]}" aria-label="${esc(t('z_'+a[0]))}"><i></i></button>`).join('');
+  box.querySelector('.k5b').innerHTML=`<button class="k5m">${sel?(n?t('k_see',n):t(noP()?'ask':'ask3')):t(rear?'k_front':'k_rear')}</button><div class="k5r"><button data-a="l">${sel?t('k_all'):car?esc(car)+', '+t('change').toLowerCase():t('pickCar')}</button><button data-a="r">${t(sel?'k_next':'k_oth')}</button></div>`;
+  box.querySelectorAll('.k5d').forEach(b=>b.onclick=()=>pick(b.dataset.k));
+  box.querySelector('.k5m').onclick=()=>{if(!sel){rear=!rear;pick(null);return}if(n){zone=sel;cat='all';q='';go('catalog')}else orderSheet(null,nm+(car?' ('+car+')':''))};
+  box.querySelector('[data-a=l]').onclick=()=>sel?pick(null):carSheet();
+  box.querySelector('[data-a=r]').onclick=()=>sel?pick(ALL[(ALL.findIndex(a=>a[0]===sel)+1)%ALL.length][0]):orderSheet(null);
+  place()}
+  addEventListener('resize',place);try{document.fonts.addEventListener('loadingdone',place)}catch(e){}
+ return {show(){
+  if(!box||!box.isConnected){scr.innerHTML=`<div class="k5"><img alt="" src="${src(now)}"><div class="k5t"><span class="k5n"></span><button class="k5l" aria-label="Til / Язык"></button></div><h1></h1><div class="k5h"></div><div class="k5b"></div></div>`;box=scr.firstChild}
+  box.querySelector('.k5n').textContent=SHOP.name;const l=box.querySelector('.k5l');l.textContent=lang==='uz'?'Русский':'Oʻzbekcha';l.onclick=()=>$('#lng').click();
+  ui();intro()}};
+})();
 function home(){
+ if(YANGI){Scene.show();return}
  if(state!=='ready'){scr.innerHTML=`<div class="pad">${stateBox()}</div>`;bindState();return}
  const fresh=P.filter(p=>p.nw&&fitsCar(p)),showFresh=fresh.length?fresh:P.filter(p=>p.nw);
  scr.innerHTML=`<div class="pad">
@@ -1129,6 +1183,7 @@ async function reloadPublic(){const v=view;await loadAll();view=v}
 
 function go(v){const same=v===view;view=v;if(!same)scr.scrollTop=0;render()}
 function render(){
+ $('#phone').classList.toggle('g5',YANGI&&view==='home');
  header();
  $('#foot').hidden=!['product','aform'].includes(view);
  $('#tabs').hidden=view==='aform';
