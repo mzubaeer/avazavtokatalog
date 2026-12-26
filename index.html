@@ -173,6 +173,7 @@ button.banner{width:100%;text-align:left;color:inherit;font:inherit;cursor:point
 .step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;height:50px;overflow:hidden;width:150px}
 .step button{width:50px;height:100%;border:0;background:transparent;font-size:22px}
 .step span{flex:1;text-align:center;font-weight:700;font-size:18px}
+.f .step input{flex:1;width:50px;height:100%;border:0;border-radius:0;padding:0;text-align:center;font-weight:700;font-size:18px}.qrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.qrow .chip{height:42px;min-width:46px;justify-content:center;border-radius:21px}.prbox .av{flex:none}.askt{display:block;font-size:14px;line-height:1.4;color:var(--muted)}
 .mini{display:flex;gap:12px;align-items:center;background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:10px}
 .mini .th{width:52px;height:52px;border-radius:10px;display:grid;place-items:center;flex:none;overflow:hidden}
 .mini .th svg{width:26px;height:26px}.mini .th img{width:100%;height:100%;object-fit:cover}
@@ -304,7 +305,7 @@ const W={
  badLogin:['Email yoki parol notoʻgʻri','Неверный email или пароль'],notAdmin:['Bu akkauntga admin huquqi berilmagan','У этого аккаунта нет прав админа'],loggedIn:['Admin rejimi yoqildi','Режим админа включён'],adminPanel:['Admin panel','Админ-панель'],
  aProducts:['Mahsulotlar','Товары'],aOrders:['Buyurtmalar','Заявки'],addProd:['Yangi mahsulot','Новый товар'],editProd:['Mahsulotni tahrirlash','Редактировать товар'],hiddenL:['yashirilgan','скрыт'],
  f_photo:['Rasm qoʻshish','Добавить фото'],f_photoCh:['Almashtirish uchun rasmga bosing','Нажмите на фото, чтобы заменить'],f_nameUz:['Nomi (oʻzbekcha)','Название (узб.)'],f_nameRu:['Nomi (ruscha)','Название (рус.)'],f_cat:['Boʻlim','Раздел'],
- f_fits:['Qaysi mashinalarga mos','К каким машинам подходит'],f_fitsHint:['Hech biri tanlanmasa — barcha elektromobillarga','Ничего не выбрано — подходит ко всем'],f_sku:['Artikul','Артикул'],f_price:['Narx, soʻm','Цена, сум'],f_priceHint:['Boʻsh qoldirilsa — «narxi soʻrov boʻyicha»','Пусто — «цена по запросу»'],
+ f_fits:['Qaysi mashinalarga mos','К каким машинам подходит'],f_fitsHint:['Hech biri tanlanmasa — barcha elektromobillarga','Ничего не выбрано — подходит ко всем'],f_sku:['Artikul','Артикул'],f_price:['Narx, soʻm','Цена, сум'],f_priceHint:['Boʻsh qoldirilsa, «Narxini soʻrash» chiqadi','Если пусто, будет «Узнать цену»'],
  f_av:['Mavjudlik','Наличие'],f_q:['Sifat','Качество'],f_new:['«YANGI» belgisi','Значок «NEW»'],f_active:['Katalogda koʻrsatish','Показывать в каталоге'],saveBtn:['Saqlash','Сохранить'],saving:['Kuting…','Подождите…'],savedOk:['Saqlandi','Сохранено'],
  needNameUz:['Oʻzbekcha nomini yozing','Укажите название на узбекском'],saveErr:['Saqlanmadi. Qayta urinib koʻring','Не сохранилось. Попробуйте ещё раз'],q_o:['Original','Оригинал'],q_f:['1-sort','1-сорт'],q_a:['Analog','Аналог'],
  st_new:['Yangi','Новая'],st_called:['Qoʻngʻiroq qilindi','Позвонили'],st_done:['Bajarildi','Выполнена'],st_cancelled:['Bekor qilindi','Отменена'],setStatus:['Holatni tanlang','Выберите статус'],noAOrders:['Hali buyurtma yoʻq','Заявок пока нет'],aEmptyP:['Mahsulot yoʻq. «Yangi mahsulot»ni bosing','Товаров нет. Нажмите «Новый товар»'],
@@ -318,7 +319,7 @@ const W={
  home:['Bosh sahifa','Главная'],catalog:['Katalog','Каталог'],orders:['Buyurtmalar','Заказы'],contact:['Aloqa','Контакты'],
  universal:['Barcha elektromobillar','Все электромобили'],
  ok:['Bor','В наличии'],low:['Oxirgi donalar','Последние штуки'],ord:['Buyurtma asosida','Под заказ'],
- ask:['Narxi soʻrov boʻyicha','Цена по запросу'],cur:['soʻm','сум'],
+ ask:['Narxini soʻrash','Узнать цену'],askS:['Narx har kuni oʻzgaradi. Ariza qoldiring, menejer qoʻngʻiroq qilib bugungi narxni aytadi.','Цена меняется каждый день. Оставьте заявку, менеджер позвонит и назовёт цену на сегодня.'],askN:['Nechta kerak?','Сколько штук нужно?'],pcs:['dona','шт.'],msgAsk:['💬 Narx soʻrovi','💬 Запрос цены'],cur:['soʻm','сум'],
  found:['{0} ta detal','Найдено: {0}'],noneT:['Hozircha topilmadi','Пока ничего не нашли'],noneS:['Kerakli detalni yozib qoldiring — topib beramiz','Напишите, какая деталь нужна, — найдём'],
  reqPart:['Detal soʻrash','Запросить деталь'],
  art:['Artikul','Артикул'],fits:['Mos keladi','Подходит'],fitsYou:['Sizning mashinangizga mos','Подходит к вашей машине'],
@@ -363,6 +364,7 @@ const fitsCar=p=>!car||!p.m.length||p.m.includes(car);
 const art=(p,big)=>{const c=CATS[p.cat].c,u=big?p.photo:(p.thumb||p.photo);return p.photo?`<img src="${esc(u)}" alt="" loading="${big?'eager':'lazy'}" decoding="async"${u!==p.photo?` onerror="this.onerror=null;this.src='${esc(p.photo)}'"`:''}>`:`<span style="color:${c};display:contents">${CATS[p.cat].i}</span>`};
 const artBg=p=>p.photo?'':`background:color-mix(in srgb,${CATS[p.cat].c} 13%,var(--tile))`;
 const showP=p=>SHOP.show_prices&&p.price!=null;
+const noP=()=>!SHOP.show_prices;   // narxsiz rejim: narx oʻrniga ariza
 const price=(p,cls)=>showP(p)?`<span class="${cls||'pr'}">${num(p.price)} ${t('cur')}</span>`:`<span class="${cls||'pr'} ask">${t('ask')}</span>`;
 const avb=p=>`<span class="av a-${p.av}">${t(p.av)}</span>`;
 const hm=()=>new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
@@ -749,13 +751,13 @@ function product(){
   <div class="hero" style="${artBg(p)}">${art(p,1)}${p.nw?`<span class="new">${t('newL')}</span>`:''}</div>
   ${isAdmin?`<button class="btn full" id="aedit" style="margin-top:12px;height:44px;background:var(--sf);border:1px dashed var(--acc);color:var(--acc)">✏️ ${t('editL')} · ${t('adminT')}</button>`:''}
   <h2 class="pt">${esc(pn(p))}</h2>
-  <div class="meta">${t('art')}: ${esc(p.sku)} · ${cn(p.cat)}</div>
-  <div class="prbox"><div>${showP(p)?`<b>${num(p.price)} ${t('cur')}</b>`:`<b class="ask">${t('ask')}</b>`}</div>${avb(p)}</div>
+  <div class="meta">${p.sku?`${t('art')}: ${esc(p.sku)} · `:''}${cn(p.cat)}</div>
+  <div class="prbox"><div>${showP(p)?`<b>${num(p.price)} ${t('cur')}</b>`:noP()?`<span class="askt">${t('askS')}</span>`:`<b class="ask">${t('ask')}</b>`}</div>${avb(p)}</div>
   <p class="h3">${car&&p.m.includes(car)?t('fitsYou'):t('fits')}</p>
   <div class="fits">${p.m.length?p.m.map(m=>`<span${m===car?' class="me"':''}>${esc(m)}</span>`).join(''):`<span class="me">${t('universal')}</span>`}</div>
   <div class="meta" style="margin-top:10px"></div><ul class="feat"><li>${I.star}${p.q==='first'?t('q_first'):p.q==='analog'?t('q_analog'):t('q_orig')}</li><li>${I.shield}${t('warranty')}</li><li>${I.truck}${t('delivery')}</li></ul>
   <div style="height:12px"></div></div>`;
- $('#foot').innerHTML=`<button class="btn sec" id="callb" aria-label="${t('call')}">${I.phone}</button><button class="btn pri" id="ordb">${t('order')}</button>`;
+ $('#foot').innerHTML=`<button class="btn sec" id="callb" aria-label="${t('call')}">${I.phone}</button><button class="btn pri" id="ordb">${t(noP()?'ask':'order')}</button>`;
  $('#callb').onclick=callShop;
  const ae=$('#aedit');if(ae)ae.onclick=()=>adminEdit(p.id);
  $('#ordb').onclick=()=>orderSheet(p);
@@ -796,12 +798,12 @@ function orderSheet(p){
  const u=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user;
  let mem={};try{mem=JSON.parse(localStorage.getItem('cat-me')||'{}')}catch(e){}
  const f={name:orderSheet.nm||mem.n||(u?[u.first_name,u.last_name].filter(Boolean).join(' '):''),phone:orderSheet.ph||mem.p||'+998 ',qty:1,note:''};
- const draw=()=>openSheet(`<h3>${p?t('orderT'):t('reqPart')}</h3><p>${t('orderS')}</p>
-  ${p?`<div class="mini"><span class="th" style="${artBg(p)}">${art(p)}</span><span style="flex:1"><b>${esc(pn(p))}</b><small>${esc(p.sku)} · ${showP(p)?num(p.price)+' '+t('cur'):t('ask')}</small></span></div>`:''}
+ const draw=()=>openSheet(`<h3>${p?t(noP()?'ask':'orderT'):t('reqPart')}</h3><p>${t(noP()?'askS':'orderS')}</p>
+  ${p?`<div class="mini"><span class="th" style="${artBg(p)}">${art(p)}</span><span style="flex:1"><b>${esc(pn(p))}</b><small>${[p.sku?esc(p.sku):'',showP(p)?num(p.price)+' '+t('cur'):noP()?'':t('ask')].filter(Boolean).join(' · ')}</small></span></div>`:''}
   <div class="f">
    <label for="on">${t('name')}</label><input id="on" value="${esc(f.name)}" autocomplete="name">
    <label for="op">${t('phoneL')}</label><input id="op" value="${esc(f.phone)}" inputmode="tel" autocomplete="tel">
-   ${p?`<label>${t('qty')}</label><div class="step"><button id="qm" aria-label="−">−</button><span id="qv">${f.qty}</span><button id="qp" aria-label="+">+</button></div>`:''}
+   ${p?`<label for="qv">${t(noP()?'askN':'qty')}</label><div class="qrow"><div class="step"><button type="button" id="qm" aria-label="−">−</button><input id="qv" value="${f.qty}" inputmode="numeric" maxlength="5"><button type="button" id="qp" aria-label="+">+</button></div>${[5,10,50].map(n=>`<button type="button" class="chip" data-q="${n}">${n}</button>`).join('')}</div>`:''}
    <label>${t('dlvL')}</label><button type="button" class="dlvr" id="odl">${I.truck}<span>${dlv?esc(dlvText(lang)):t('dlvNeed')}</span><i class="go">›</i></button>
    <label for="ot">${p?t('note'):t('detail')}</label><textarea id="ot" placeholder="${p?t('notePh'):t('partPh')}">${esc(f.note)}</textarea>
   </div>
@@ -810,7 +812,7 @@ function orderSheet(p){
   $('#op').oninput=e=>{f.phone=e.target.value;e.target.classList.remove('err')};
   $('#ot').oninput=e=>{f.note=e.target.value};
   $('#odl').onclick=()=>dlvSheet(draw);
-  if(p){$('#qm').onclick=()=>{f.qty=Math.max(1,f.qty-1);$('#qv').textContent=f.qty};$('#qp').onclick=()=>{f.qty++;$('#qv').textContent=f.qty}}
+  if(p){const Q=$('#qv'),sq=n=>{f.qty=Math.min(10000,Math.max(1,n||1));Q.value=f.qty};$('#qm').onclick=()=>sq(f.qty-1);$('#qp').onclick=()=>sq(f.qty+1);Q.onfocus=()=>Q.select();Q.oninput=()=>{Q.value=Q.value.replace(/\D/g,'');f.qty=Math.min(10000,Math.max(1,+Q.value||1))};Q.onblur=()=>{Q.value=f.qty};$('#sheet').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>sq(+b.dataset.q))}
   $('#snd').onclick=()=>{
    if(!f.name.trim()){$('#on').classList.add('err');toast(t('needName'));return}
    if(f.phone.replace(/\D/g,'').length<12){$('#op').classList.add('err');toast(t('needPhone'));return}
@@ -829,8 +831,8 @@ function orderSheet(p){
 }
 
 function staffMsg(o){
- const L=[o.p?t('msgOrder'):t('msgReq'),'',`${t('client')}: ${o.name}`,`${t('tel')}: ${o.phone}`];
- if(o.p)L.push(`${t('detail')}: ${pn(o.p)} (${o.p.sku})`,`${t('count')}: ${o.qty}`);
+ const L=[o.p?t(noP()?'msgAsk':'msgOrder'):t('msgReq'),'',`${t('client')}: ${o.name}`,`${t('tel')}: ${o.phone}`];
+ if(o.p)L.push(`${t('detail')}: ${pn(o.p)}${o.p.sku?` (${o.p.sku})`:''}`,`${t('count')}: ${o.qty}`);
  if(o.car)L.push(`${t('forCar')}: ${o.car}`);
  if(o.dlv)L.push(`${t('dlvL')}: ${o.dlv}`);
  if(o.note)L.push(`${o.p?t('cmt'):t('detail')}: ${o.note}`);
@@ -956,7 +958,7 @@ function adminV(){
   <div class="seg" style="margin-top:4px"><button data-at="p"${aTab==='p'?' class="on"':''}>${t('aProducts')} · ${aProds.length}</button><button data-at="o"${aTab==='o'?' class="on"':''}>${t('aOrders')}${newCount?` · ${newCount} ${t('st_new').toLowerCase()}`:''}</button></div>
   ${aLoad?`<div class="empty">${t('loading')}</div>`:aTab==='p'?`
    <button class="btn pri full" id="anew" style="margin-top:12px">${I.plus}${t('addProd')}</button>
-   ${aProds.length?`<div class="card">${aProds.map(x=>{const p={cat:CATS[x.category]?x.category:'other',photo:photoUrl(x.photo_url)};return `<button class="row" data-ep="${x.id}" style="${x.is_active?'':'opacity:.5'}"><span class="th" style="width:48px;height:48px;border-radius:10px;display:grid;place-items:center;overflow:hidden;flex:none;${artBg(p)}">${art(p)}</span><span style="flex:1"><b style="display:block;font-weight:600">${esc(x.name_uz)}</b><small>${esc(x.fits||t('universal'))} · ${pr(x)}${x.is_active?'':' · '+t('hiddenL')}</small></span>${I.chev.replace('<svg','<svg style="color:var(--muted)"')}</button>`}).join('')}</div>`:`<div class="empty">${t('aEmptyP')}</div>`}`
+   ${aProds.length?`<div class="card">${aProds.map(x=>{const p={cat:CATS[x.category]?x.category:'other',photo:photoUrl(x.photo_url)};return `<button class="row" data-ep="${x.id}" style="${x.is_active?'':'opacity:.5'}"><span class="th" style="width:48px;height:48px;border-radius:10px;display:grid;place-items:center;overflow:hidden;flex:none;${artBg(p)}">${art(p)}</span><span style="flex:1"><b style="display:block;font-weight:600">${esc(x.name_uz)}</b><small>${esc(x.fits||t('universal'))}${noP()?'':' · '+pr(x)}${x.is_active?'':' · '+t('hiddenL')}</small></span>${I.chev.replace('<svg','<svg style="color:var(--muted)"')}</button>`}).join('')}</div>`:`<div class="empty">${t('aEmptyP')}</div>`}`
   :`${aOrders.length?`<div class="card">${aOrders.map(o=>`<div class="ord" style="align-items:flex-start"><span class="tx"><b>${esc(o.customer_name)} · <a href="tel:${esc(String(o.phone).replace(/[^\d+]/g,''))}" style="color:var(--acc)">${esc(o.phone)}</a></b>
     <small style="display:block">${o.product_name?esc(o.product_name)+' × '+o.qty:t('partReq')}${o.car?' · '+esc(o.car):''}</small>${o.delivery?`<small style="display:block;color:var(--ink)">🚚 ${esc(o.delivery)}</small>`:''}${o.note?`<small style="display:block;color:var(--ink)">${esc(o.note)}</small>`:''}<small style="display:block">${esc(dshortL(o.created_at))}</small></span>
     <button class="st" data-os="${o.id}" style="border:0;${o.status==='new'?'':o.status==='done'?'background:var(--okb);color:var(--ok)':'background:var(--tile);color:var(--muted)'}">${t(STL[o.status]||'st_new')}</button></div>`).join('')}</div>`:`<div class="empty">${t('noAOrders')}</div>`}`}
@@ -1009,8 +1011,8 @@ function aformV(){
   ${Object.entries(MODELS).map(([b,ms])=>`<div class="gl" style="margin-top:6px">${esc(b)}</div><div class="models">${ms.map(m=>{const v=b+' '+m;return `<button class="chip${e._fits.includes(v)?' on':''}" data-fit="${esc(v)}">${esc(m)}</button>`}).join('')}</div>`).join('')}
   <div class="meta" style="margin-top:6px;font-size:13px">${t('f_fitsHint')}</div>
   <label for="fsk">${t('f_sku')}</label><input id="fsk" value="${esc(e.sku||'')}" autocapitalize="characters">
-  <label for="fpr">${t('f_price')}</label><input id="fpr" value="${esc(e.price)}" inputmode="numeric" placeholder="${t('ask')}">
-  <div class="meta" style="margin-top:6px;font-size:13px">${t('f_priceHint')}</div>
+  <div${noP()?' hidden':''}><label for="fpr">${t('f_price')}</label><input id="fpr" value="${esc(e.price)}" inputmode="numeric" placeholder="${t('ask')}">
+  <div class="meta" style="margin-top:6px;font-size:13px">${t('f_priceHint')}</div></div>
   <label>${t('f_av')}</label>${seg('availability',[['ok',t('ok')],['low',t('low')],['order',t('ord')]])}
   <label>${t('f_q')}</label>${seg('quality',[['original',t('q_o')],['first',t('q_f')],['analog',t('q_a')]])}
   <div class="card" style="margin-top:14px"><div class="row"><span>${t('f_new')}</span><button class="swt${e.is_new?' on':''}" id="fnw" aria-label="${t('f_new')}"></button></div>
