@@ -759,8 +759,8 @@ function card(p){return `<button class="pc" data-id="${p.id}"><span class="im" s
 function bindCards(){scr.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openProduct(+b.dataset.id))}
 
 // ================= YASHIL BOSH SAHIFA =================
-// Eski koʻrinish: manzilga ?eski=1 qoʻshing yoki YANGI=false qiling
-const YANGI=!/[?&]eski=1/.test(location.search);
+// Oʻchirilgan. Koʻrish uchun manzilga ?yangi=1 qoʻshing
+const YANGI=/[?&]yangi=1/.test(location.search);
 const Scene=(()=>{
  const F=[['fb',50,486],['hl',64,446],['hood',116,404],['ws',160,370],['mir',194,412],['fen',152,440],['wh',138,484],['fd',222,452],['rd',282,424]],B=[['rb',50,488],['tl',74,444],['tg',52,402]],ALL=[...F,...B];
  const src=n=>'m-'+n+'.webp',NV=navigator,slow=(NV.connection&&(NV.connection.saveData||/2g/.test(NV.connection.effectiveType||'')))||matchMedia('(prefers-reduced-motion:reduce)').matches;
