@@ -41,7 +41,7 @@ button{cursor:pointer}
 .stage{display:flex;justify-content:center;padding:0 16px 40px}
 .phone{width:390px;height:820px;max-height:calc(100svh - 40px);min-height:660px;background:var(--bg);border-radius:32px;border:1px solid var(--line);box-shadow:0 0 0 10px #1d1d1f;overflow:hidden;display:flex;flex-direction:column;position:relative}
 @media(max-width:520px){.top{display:none}.stage{padding:0}.phone{width:100%;height:100svh;max-height:none;min-height:0;border:0;border-radius:0;box-shadow:none}body{background:var(--bg)}}
-.tg .top{display:none}.tg .stage{padding:0}.tg .phone{width:100%;height:100vh;height:var(--tg-viewport-stable-height,100vh);max-height:none;min-height:0;border:0;border-radius:0;box-shadow:none}
+.tg .top{display:none}.tg .stage{padding:0}.tg .phone{width:100%;height:100vh;height:min(var(--tg-viewport-stable-height,100vh),100vh);max-height:none;min-height:0;border:0;border-radius:0;box-shadow:none}
 body.tg{background:var(--bg)}
 .hd{display:flex;align-items:center;gap:10px;height:62px;padding:0 10px 0 14px;flex:none}
 .logo{width:40px;height:40px;border-radius:20px;flex:none;display:grid;place-items:center;background:#111;color:#d9d9d9;border:2px solid #8f8f8f;overflow:hidden}
@@ -1098,6 +1098,18 @@ function initTG(){
  render();
 }
 window.__tgInit=initTG;
+// Telegram eski nusxani saqlab qolsa: yangi versiya chiqqan boʻlsa, bir marta oʻzi yangilanadi
+async function freshCheck(){
+ if(!/^https?:$/.test(location.protocol))return;
+ try{
+  const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'}),n=Date.parse(r.headers.get('last-modified')||''),o=Date.parse(document.lastModified);
+  if(!r.ok||!n||!o||n-o<5000||sessionStorage.getItem('cat-fr')===String(n))return;
+  if(view!=='home'||!$('#sheet').hidden)return;
+  sessionStorage.setItem('cat-fr',String(n));
+  const u=new URL(location.href);u.searchParams.set('v',n);location.replace(u.href);
+ }catch(e){}
+}
+setTimeout(freshCheck,1200);
 // ---- klaviatura: Enter → keyingi maydon / yopish; bo'sh joyga bosish → yopish ----
 const fieldsIn=el=>{const box=el.closest('.sheet,.scr')||document;return [...box.querySelectorAll('input:not([type=file]):not([type=search]):not([hidden]),textarea')].filter(x=>x.offsetParent!==null)};
 function hideKb(){const a=document.activeElement;if(a&&a.matches&&a.matches('input,textarea'))a.blur();try{TG&&TG.hideKeyboard&&TG.hideKeyboard()}catch(e){}}
