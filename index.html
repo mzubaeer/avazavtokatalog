@@ -101,6 +101,9 @@ body.tg{background:var(--bg)}
 .hs .pc{flex:none;width:156px;scroll-snap-align:start}
 .banner{display:flex;gap:12px;align-items:center;margin-top:18px;background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:14px}
 .banner svg{width:30px;height:30px;color:var(--acc);flex:none}
+button.banner{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}.banner span{flex:1;min-width:0}.go{font-style:normal;color:var(--muted);font-size:22px;line-height:1}
+.regs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.regs .chip{height:42px;border-radius:21px}
+.dlvr{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;padding:8px 14px;font-size:16px;display:flex;align-items:center;gap:10px;text-align:left}.dlvr span{flex:1;min-width:0}.dlvr svg{width:22px;height:22px;color:var(--acc);flex:none}
 .banner b{display:block;font-size:15px}.banner small{color:var(--muted);font-size:13px}
 </style>
 <style>
@@ -311,7 +314,7 @@ const W={
  myCar:['Mening mashinam','Моя машина'],change:['oʻzgartirish','изменить'],
  search:['Detal nomi yoki artikul','Название детали или артикул'],
  cats:['Boʻlimlar','Разделы'],newA:['Yangi kelganlar','Новинки'],all:['Hammasi','Все'],seeAll:['Barchasi','Все'],
- deliv:['Oʻzbekiston boʻylab yetkazib berish','Доставка по всему Узбекистану'],delivS:['Toshkent boʻylab — shu kuni','По Ташкенту — в тот же день'],
+ deliv:['Oʻzbekiston boʻylab yetkazib berish','Доставка по всему Узбекистану'],delivS:['Qayerga yetkazishni tanlang','Выберите, куда доставить'],dlvT:['Qayerga yetkazamiz?','Куда доставить?'],dlvP:['Hududni tanlang. Narx va muddatni menejer telefonda aytadi.','Выберите область. Цену и срок менеджер скажет по телефону.'],dlvA:['Tuman yoki manzil (ixtiyoriy)','Район или адрес (необязательно)'],dlvPh:['Masalan: Urgut tumani','Например: Ургутский район'],dlvL:['Yetkazib berish','Доставка'],dlvTo:['Yetkazamiz','Доставим'],dlvNo:['Yetkazib berish kerak emas','Доставка не нужна'],dlvOk:['Saqlash','Сохранить'],dlvNeed:['Hududni tanlang','Выберите область'],dlvTk:['Toshkent shahri boʻylab shu kuni','По городу Ташкенту в тот же день'],
  home:['Bosh sahifa','Главная'],catalog:['Katalog','Каталог'],orders:['Buyurtmalar','Заказы'],contact:['Aloqa','Контакты'],
  universal:['Barcha elektromobillar','Все электромобили'],
  ok:['Bor','В наличии'],low:['Oxirgi donalar','Последние штуки'],ord:['Buyurtma asosida','Под заказ'],
@@ -331,7 +334,7 @@ q_analog:['Sifati: analog','Качество: аналог'],
  order:['Buyurtma berish','Заказать'],call:['Qoʻngʻiroq','Позвонить'],
  orderT:['Buyurtma','Заказ'],orderS:['Menejer siz bilan bogʻlanib, narx va mavjudlikni tasdiqlaydi','Менеджер свяжется с вами и подтвердит цену и наличие'],
  name:['Ismingiz','Ваше имя'],phoneL:['Telefon raqam','Номер телефона'],qty:['Soni','Количество'],note:['Izoh (ixtiyoriy)','Комментарий (необязательно)'],
- notePh:['Masalan: yetkazib berish kerak','Например: нужна доставка'],partPh:['Qaysi detal kerak? Mashina, yil, VIN boʻlsa yozing','Какая деталь нужна? Машина, год, VIN если есть'],
+ notePh:['Masalan: chap tomoni kerak','Например: нужна левая сторона'],partPh:['Qaysi detal kerak? Mashina, yil, VIN boʻlsa yozing','Какая деталь нужна? Машина, год, VIN если есть'],
  send:['Yuborish','Отправить'],needName:['Ismingizni yozing','Укажите имя'],needPhone:['Telefon raqamni toʻliq yozing','Укажите номер полностью'],needPart:['Qaysi detal kerakligini yozing','Напишите, какая деталь нужна'],
  sentT:['Ariza yuborildi!','Заявка отправлена!'],sentS:['Menejer tez orada siz bilan bogʻlanadi','Менеджер скоро с вами свяжется'],
  staffSee:['Doʻkon xodimlari Telegram guruhida koʻradi:','Сотрудники магазина увидят в Telegram-группе:'],
@@ -707,9 +710,9 @@ function home(){
   <div class="cats">${Object.keys(CATS).map(k=>`<button class="cat" data-c="${k}"><span class="ic" style="background:color-mix(in srgb,${CATS[k].c} 15%,transparent);color:${CATS[k].c}">${CATS[k].i}</span>${cn(k)}</button>`).join('')}</div>
   ${P.length?`<div class="h2"><b>${t('newA')}</b><button id="seeall">${t('seeAll')} ›</button></div>
   <div class="hs">${(showFresh.length?showFresh:P.slice(0,8)).map(card).join('')}</div>`:`<div class="empty"><b>${t('soonT')}</b>${t('soonS')}</div><button class="btn pri full" id="req0">${t('reqPart')}</button>`}
-  <div class="banner">${I.truck}<span><b>${t('deliv')}</b><small>${t('delivS')}</small></span></div>
+  <button class="banner" id="dlvb">${I.truck}<span><b>${t('deliv')}</b><small${dlv?' style="color:var(--acc);font-weight:600"':''}>${dlv?t('dlvTo')+': '+esc(dlvText(lang)):t('delivS')}</small></span><i class="go">›</i></button>
   </div>`;
- $('#carb').onclick=carSheet;bindSchema();
+ $('#carb').onclick=carSheet;$('#dlvb').onclick=()=>dlvSheet();bindSchema();
  $('#sf').onsubmit=e=>{e.preventDefault();q=$('#q').value;cat='all';zone=null;go('catalog')};
  scr.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;q='';zone=null;go('catalog')});
  const sa=$('#seeall');if(sa)sa.onclick=()=>{cat='all';q='';zone=null;go('catalog')};const r0=$('#req0');if(r0)r0.onclick=()=>orderSheet(null);
@@ -771,6 +774,24 @@ function carSheet(){
  draw();
 }
 
+// Yetkazib berish: hudud + manzil, telefonda eslab qolinadi
+const REG=[['Toshkent shahri','г. Ташкент'],['Toshkent viloyati','Ташкентская обл.'],['Andijon','Андижан'],['Buxoro','Бухара'],['Fargʻona','Фергана'],['Jizzax','Джизак'],['Namangan','Наманган'],['Navoiy','Навои'],['Qashqadaryo','Кашкадарья'],['Qoraqalpogʻiston','Каракалпакстан'],['Samarqand','Самарканд'],['Sirdaryo','Сырдарья'],['Surxondaryo','Сурхандарья'],['Xorazm','Хорезм']];
+let dlv=null;try{const d=JSON.parse(localStorage.getItem('cat-dlv')||'null');if(d&&REG[d.r])dlv={r:+d.r,a:String(d.a||'').slice(0,120)}}catch(e){}
+const dlvText=l=>dlv?REG[dlv.r][l==='ru'?1:0]+(dlv.a?', '+dlv.a:''):'';
+function dlvSheet(done){
+ let r=dlv?dlv.r:-1,a=dlv?dlv.a:'';
+ openSheet(`<h3>${t('dlvT')}</h3><p>${t('dlvP')}</p>
+  <div class="regs">${REG.map((x,i)=>`<button class="chip${i===r?' on':''}" data-r="${i}" aria-pressed="${i===r}">${esc(x[lang==='ru'?1:0])}</button>`).join('')}</div>
+  <div class="meta" id="dtk" style="margin-top:10px"${r===0?'':' hidden'}>${t('dlvTk')}</div>
+  <div class="f"><label for="da">${t('dlvA')}</label><input id="da" value="${esc(a)}" maxlength="120" placeholder="${t('dlvPh')}" autocomplete="street-address"></div>
+  <button class="btn pri full" id="dok" style="margin-top:16px">${t('dlvOk')}</button>
+  ${dlv?`<button class="btn full" id="dno" style="margin-top:8px;background:transparent;color:var(--muted)">${t('dlvNo')}</button>`:''}`,()=>{
+  const sh=$('#sheet'),fin=()=>{save('cat-dlv',dlv?JSON.stringify(dlv):null);if(done)done();else{closeSheet();render()}};
+  sh.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{r=+b.dataset.r;sh.querySelectorAll('[data-r]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$('#dtk').hidden=r!==0});
+  $('#dok').onclick=()=>{if(r<0){toast(t('dlvNeed'));return}dlv={r,a:$('#da').value.trim().slice(0,120)};haptic('success');fin()};
+  const no=$('#dno');if(no)no.onclick=()=>{dlv=null;fin()};
+ });
+}
 function orderSheet(p){
  const u=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user;
  let mem={};try{mem=JSON.parse(localStorage.getItem('cat-me')||'{}')}catch(e){}
@@ -781,22 +802,24 @@ function orderSheet(p){
    <label for="on">${t('name')}</label><input id="on" value="${esc(f.name)}" autocomplete="name">
    <label for="op">${t('phoneL')}</label><input id="op" value="${esc(f.phone)}" inputmode="tel" autocomplete="tel">
    ${p?`<label>${t('qty')}</label><div class="step"><button id="qm" aria-label="−">−</button><span id="qv">${f.qty}</span><button id="qp" aria-label="+">+</button></div>`:''}
+   <label>${t('dlvL')}</label><button type="button" class="dlvr" id="odl">${I.truck}<span>${dlv?esc(dlvText(lang)):t('dlvNeed')}</span><i class="go">›</i></button>
    <label for="ot">${p?t('note'):t('detail')}</label><textarea id="ot" placeholder="${p?t('notePh'):t('partPh')}">${esc(f.note)}</textarea>
   </div>
   <button class="btn pri full" id="snd" style="margin-top:16px">${t('send')}</button>`,()=>{
   $('#on').oninput=e=>{f.name=e.target.value;e.target.classList.remove('err')};
   $('#op').oninput=e=>{f.phone=e.target.value;e.target.classList.remove('err')};
   $('#ot').oninput=e=>{f.note=e.target.value};
+  $('#odl').onclick=()=>dlvSheet(draw);
   if(p){$('#qm').onclick=()=>{f.qty=Math.max(1,f.qty-1);$('#qv').textContent=f.qty};$('#qp').onclick=()=>{f.qty++;$('#qv').textContent=f.qty}}
   $('#snd').onclick=()=>{
    if(!f.name.trim()){$('#on').classList.add('err');toast(t('needName'));return}
    if(f.phone.replace(/\D/g,'').length<12){$('#op').classList.add('err');toast(t('needPhone'));return}
    if(!p&&!f.note.trim()){toast(t('needPart'));return}
    orderSheet.nm=f.name;orderSheet.ph=f.phone;try{localStorage.setItem('cat-me',JSON.stringify({n:f.name,p:f.phone}))}catch(e){}
-   const o={p,qty:f.qty,note:f.note.trim(),name:f.name.trim(),phone:f.phone.trim(),car,at:hm()};
+   const o={p,qty:f.qty,note:f.note.trim(),name:f.name.trim(),phone:f.phone.trim(),car,dlv:dlvText(lang),at:hm()};
    const btn=$('#snd');btn.disabled=true;btn.textContent=t('sending');
    const tok=f.tok||(f.tok=newToken());   // qayta bosilsa ham buyurtma ikkita boʻlmaydi
-   const body={cancel_token:tok,product_id:p?p.id:null,product_name:p?`${p.uz}${p.sku?' ('+p.sku+')':''}`:null,qty:p?f.qty:1,customer_name:o.name.slice(0,80),phone:o.phone.slice(0,30),car:car||null,note:o.note.slice(0,1000)||null,tg_user_id:u?u.id:null};
+   const body={cancel_token:tok,product_id:p?p.id:null,product_name:p?`${p.uz}${p.sku?' ('+p.sku+')':''}`:null,qty:p?f.qty:1,customer_name:o.name.slice(0,80),phone:o.phone.slice(0,30),car:car||null,note:o.note.slice(0,1000)||null,tg_user_id:u?u.id:null,delivery:dlvText('uz').slice(0,160)||null};
    fetchT(API()+'orders',{method:'POST',headers:{...hdrs(),Prefer:'return=minimal'},body:JSON.stringify(body)},20000).then(async r=>{if(!r.ok&&r.status!==409){let m='';try{m=(await r.json()).message||''}catch(x){}throw new Error(m||r.status)}
     orders.unshift({tok,st:'new',pid:p?p.id:null,pname:p?{uz:p.uz,ru:p.ru}:null,cat:p?p.cat:null,qty:o.qty,note:o.note,at:o.at});
     try{localStorage.setItem('cat-orders',JSON.stringify(orders.slice(0,30)))}catch(e){}
@@ -809,6 +832,7 @@ function staffMsg(o){
  const L=[o.p?t('msgOrder'):t('msgReq'),'',`${t('client')}: ${o.name}`,`${t('tel')}: ${o.phone}`];
  if(o.p)L.push(`${t('detail')}: ${pn(o.p)} (${o.p.sku})`,`${t('count')}: ${o.qty}`);
  if(o.car)L.push(`${t('forCar')}: ${o.car}`);
+ if(o.dlv)L.push(`${t('dlvL')}: ${o.dlv}`);
  if(o.note)L.push(`${o.p?t('cmt'):t('detail')}: ${o.note}`);
  return L.join('\n');
 }
@@ -934,7 +958,7 @@ function adminV(){
    <button class="btn pri full" id="anew" style="margin-top:12px">${I.plus}${t('addProd')}</button>
    ${aProds.length?`<div class="card">${aProds.map(x=>{const p={cat:CATS[x.category]?x.category:'other',photo:photoUrl(x.photo_url)};return `<button class="row" data-ep="${x.id}" style="${x.is_active?'':'opacity:.5'}"><span class="th" style="width:48px;height:48px;border-radius:10px;display:grid;place-items:center;overflow:hidden;flex:none;${artBg(p)}">${art(p)}</span><span style="flex:1"><b style="display:block;font-weight:600">${esc(x.name_uz)}</b><small>${esc(x.fits||t('universal'))} · ${pr(x)}${x.is_active?'':' · '+t('hiddenL')}</small></span>${I.chev.replace('<svg','<svg style="color:var(--muted)"')}</button>`}).join('')}</div>`:`<div class="empty">${t('aEmptyP')}</div>`}`
   :`${aOrders.length?`<div class="card">${aOrders.map(o=>`<div class="ord" style="align-items:flex-start"><span class="tx"><b>${esc(o.customer_name)} · <a href="tel:${esc(String(o.phone).replace(/[^\d+]/g,''))}" style="color:var(--acc)">${esc(o.phone)}</a></b>
-    <small style="display:block">${o.product_name?esc(o.product_name)+' × '+o.qty:t('partReq')}${o.car?' · '+esc(o.car):''}</small>${o.note?`<small style="display:block;color:var(--ink)">${esc(o.note)}</small>`:''}<small style="display:block">${esc(dshortL(o.created_at))}</small></span>
+    <small style="display:block">${o.product_name?esc(o.product_name)+' × '+o.qty:t('partReq')}${o.car?' · '+esc(o.car):''}</small>${o.delivery?`<small style="display:block;color:var(--ink)">🚚 ${esc(o.delivery)}</small>`:''}${o.note?`<small style="display:block;color:var(--ink)">${esc(o.note)}</small>`:''}<small style="display:block">${esc(dshortL(o.created_at))}</small></span>
     <button class="st" data-os="${o.id}" style="border:0;${o.status==='new'?'':o.status==='done'?'background:var(--okb);color:var(--ok)':'background:var(--tile);color:var(--muted)'}">${t(STL[o.status]||'st_new')}</button></div>`).join('')}</div>`:`<div class="empty">${t('noAOrders')}</div>`}`}
   <button class="btn full" id="aref" style="margin-top:12px;background:var(--sf);border:1px solid var(--line)">${t('retry')}</button>
   <button class="btn full" id="aout" style="margin-top:8px;background:transparent;color:var(--muted)">${t('logout')}</button></div>`;
