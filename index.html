@@ -377,7 +377,7 @@ q_analog:['Sifati: analog','Качество: аналог'],
  priceMode:['Narxlarni koʻrsatish','Показывать цены'],pShow:['Narx bilan','С ценой'],pAsk:['Soʻrov boʻyicha','По запросу'],
  demoNote:['Mahsulotlar, narxlar va kontaktlar namuna uchun','Товары, цены и контакты — для примера'],
  sample:['Namuna','Пример'],carSet:['Mashina: {0}','Машина: {0}'],langT:['Til: oʻzbekcha','Язык: русский'],
- telNo:['Raqam tez orada qoʻshiladi','Номер скоро добавим'],telShow:['Raqam: {0}','Номер: {0}'],newL:['YANGI','NEW'],choose:['Tanlang','Выберите'],brand:['Marka','Марка'],model:['Model','Модель'],clearCar:['Barcha mashinalar','Все машины'],
+ telCopy:['Raqamni nusxalash','Скопировать номер'],telCopied:['Raqam nusxalandi','Номер скопирован'],telNo:['Raqam tez orada qoʻshiladi','Номер скоро добавим'],telShow:['Raqam: {0}','Номер: {0}'],newL:['YANGI','NEW'],choose:['Tanlang','Выберите'],brand:['Marka','Марка'],model:['Model','Модель'],clearCar:['Barcha mashinalar','Все машины'],
  msgOrder:['🛒 Yangi buyurtma','🛒 Новый заказ'],msgReq:['🔎 Detal soʻrovi','🔎 Запрос детали'],client:['Mijoz','Клиент'],tel:['Tel','Тел'],detail:['Detal','Деталь'],count:['Soni','Кол-во'],forCar:['Mashina','Машина'],cmt:['Izoh','Комментарий']
 };
 let lang='uz',theme='dark',car=null,priceMode='show';
@@ -995,17 +995,24 @@ function openLink(u){if(!u)return;try{if(TG&&/^https:\/\/t\.me\//.test(u)){TG.op
 const tme=h=>{h=String(h||'').trim();if(!h)return '';if(/^https?:\/\//.test(h))return h;return 'https://t.me/'+h.replace(/^@/,'')};
 // Telefon belgisi darhol qoʻngʻiroq oynasini ochadi. Raqam hali namuna boʻlsa (000 00 00), qoʻngʻiroq qilinmaydi
 const telNo=()=>{const n=String(SHOP.phone||'').replace(/[^\d+]/g,'');return n.length>8&&!/0{7}$/.test(n)?n:''};
+// iPhone dagi Telegram oddiy tel: havolani ochmaydi, shuning uchun u yerda window.open; ochilmasa, raqam oynasi chiqadi
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+function telSheet(){const n=telNo();if(!n)return;openSheet(`<div class="grab"></div><h3 style="text-align:center;font-size:26px;margin:14px 0 18px">${esc(SHOP.phone)}</h3><button class="btn pri full" id="tl1">${I.phone}${t('call')}</button><button class="btn sec full" id="tl2" style="margin-top:10px">${t('telCopy')}</button>`,()=>{
+ $('#tl1').onclick=()=>{const u=new URL('qongiroq.html?n='+n.replace(/\D/g,''),location.href).href;if(TG&&TG.openLink)TG.openLink(u);else location.href='tel:'+n};
+ $('#tl2').onclick=()=>{const ok=()=>toast(t('telCopied'));const old=()=>{const a=document.createElement('textarea');a.value=n;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(n).then(ok,old):old()}})}
+const telLater=()=>setTimeout(()=>{if(!document.hidden)telSheet()},1200);
+function dial(){const n=telNo();if(TG&&IOS){try{window.open('tel:'+n,'_blank')}catch(x){}}else location.href='tel:'+n;telLater()}
 // xotirada eski raqam boʻlsa, avval bazadan yangisini oladi
-async function telFresh(){try{const r=await getJSON('shop?select=phone&id=eq.1');if(r[0]&&r[0].phone)SHOP.phone=r[0].phone}catch(x){}const n=telNo(),a=$('#callb');if(!n){toast(t('telNo'));return}if(a)a.href='tel:'+n;location.href='tel:'+n;setTimeout(()=>{if(!document.hidden)toast(t('telShow',SHOP.phone))},1500)}
+async function telFresh(){try{const r=await getJSON('shop?select=phone&id=eq.1');if(r[0]&&r[0].phone)SHOP.phone=r[0].phone}catch(x){}const n=telNo(),a=$('#callb');if(!n){toast(t('telNo'));return}if(a)a.href='tel:'+n;dial()}
 // ilova yopilmay turib qayta ochilsa, maʼlumot yangilanadi
 let seenAt=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden)seenAt=Date.now();else if(Date.now()-seenAt>60000&&state==='ready')loadAll()});
-function callShop(e){haptic();if(!telNo()){e.preventDefault();telFresh();return}setTimeout(()=>{if(!document.hidden)toast(t('telShow',SHOP.phone))},1500)}
+function callShop(e){haptic();if(!telNo()){e.preventDefault();telFresh();return}if(TG&&IOS){e.preventDefault();dial();return}telLater()}
 
 function contact(){
  const tel=String(SHOP.phone||'').replace(/[^\d+]/g,'');
  scr.innerHTML=`<div class="pad">
   <div class="card">
-   ${SHOP.phone?`<a class="row" href="tel:${esc(tel)}" style="color:inherit;text-decoration:none">${I.phone}<span>${esc(SHOP.phone)}<small>${t('call')}</small></span></a>`:''}
+   ${SHOP.phone?`<a class="row" id="c1" href="tel:${esc(tel)}" style="color:inherit;text-decoration:none">${I.phone}<span>${esc(SHOP.phone)}<small>${t('call')}</small></span></a>`:''}
    ${SHOP.manager?`<button class="row" id="c2">${I.chat}<span>${t('writeMgr')}<small>${esc(SHOP.manager)}</small></span></button>`:''}
    ${SHOP.addr[lang]?`<div class="row">${I.pin}<span>${esc(SHOP.addr[lang])}<small>${t('addr')}</small></span></div>`:''}
    ${SHOP.hours[lang]?`<div class="row">${I.clock}<span>${esc(SHOP.hours[lang])}<small>${t('hours')}</small></span></div>`:''}
@@ -1013,6 +1020,7 @@ function contact(){
   </div>
   <button class="btn full" id="c4" style="margin-top:14px;background:var(--sf);border:1px solid var(--line)">${I.plus}${t('reqPart')}</button>
   <button class="btn full" id="c5" style="margin-top:18px;background:transparent;color:var(--muted);font-size:14px;height:40px">${isAdmin?t('adminPanel')+' ›':t('staffLogin')}</button></div>`;
+ const c1=$('#c1');if(c1)c1.onclick=callShop;
  const c2=$('#c2');if(c2)c2.onclick=()=>openLink(tme(SHOP.manager));
  const c3=$('#c3');if(c3)c3.onclick=()=>openLink(tme(SHOP.channel));
  $('#c4').onclick=()=>orderSheet(null);
