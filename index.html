@@ -240,6 +240,18 @@ button.banner{width:100%;text-align:left;color:inherit;font:inherit;cursor:point
 .c3.picked .c3fp,.c3.picked .c3r{opacity:0;pointer-events:none}.c3card.show{transform:none;opacity:1;pointer-events:auto}
 .c3card .tx{flex:1;min-width:0}.c3card b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c3card small{color:var(--muted);font-size:12.5px}
 .c3card .btn{height:38px;padding:0 14px;flex:none;width:auto}.c3x{width:30px;height:30px;border:0;border-radius:10px;background:var(--tile);color:var(--muted);display:grid;place-items:center;padding:0;flex:none}.c3x svg{width:14px;height:14px}
+/* yashil sahna: mashina kattaroq, tanlangan detal oq */
+.schema:has(.c3){padding:0 0 12px;overflow:hidden}.schema:has(.c3) .zchips{margin:0;padding:0 10px}
+.c3{aspect-ratio:1/1;border-radius:0;color:#fff;background:linear-gradient(#1f5b32 0%,#26703c 45%,#3b8a54 78%,#347a49 100%)}
+.c3 .hot i,.c3 .hot.on i{width:10px;height:10px;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.28)}
+.c3hint,.c3load{color:#fff}
+.c3r,.c3fp{height:40px;border:0;border-radius:20px;background:rgba(9,42,21,.5);color:#fff}.c3r{width:40px;right:10px;top:10px}.c3fp{right:58px;top:10px;padding:0 14px}.c3fp.on{background:#fff;color:#0c3a1e}
+.c3nm{position:absolute;left:16px;right:16px;top:14px;font:800 60px/.88 'Sofia Sans Extra Condensed','Roboto Condensed','Arial Narrow',sans-serif;letter-spacing:-.01em;pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;white-space:nowrap}
+.c3.picked .c3nm{opacity:1;transform:none}.c3.picked .c3hint{opacity:0!important}
+.c3card{left:12px;right:12px;bottom:12px;padding:0;gap:10px;border:0;background:none;backdrop-filter:none}
+.c3card .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c3card .btn{flex:1;height:50px;border-radius:25px;background:#fff;color:#0c3a1e;font-size:17px}
+.c3x{width:50px;height:50px;border-radius:25px;background:rgba(9,42,21,.5);color:#fff}.c3x svg{width:18px;height:18px}
 .zchips .chip.on{background:var(--acc);color:var(--acci);border-color:var(--acc)}
 .zchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -10px;padding:0 10px}.zchips .chip{flex:none}
 .zchips .chip{height:34px;font-size:13px;padding:0 10px}
@@ -491,7 +503,7 @@ const Car3D=(()=>{
  // kuchsiz telefon: kamroq piksel, salon faqat kerak boʻlganda, oʻzi aylanmaydi
  const NV=navigator,sav=NV.connection&&(NV.connection.saveData||/2g|3g/.test(NV.connection.effectiveType||''));
  let WEAK=!!sav||(NV.deviceMemory||8)<=3||(/Android/i.test(NV.userAgent)&&(NV.hardwareConcurrency||8)<=4);
- let st='idle',gl=null,cv,stage,hotsEl,cardEl,hintEl,loadEl,prog,U={},loc={},CAR=[],SY={},onOpen=null,counts={},sel=0;
+ let st='idle',gl=null,cv,stage,hotsEl,cardEl,nmEl,hintEl,loadEl,prog,U={},loc={},CAR=[],SY={},onOpen=null,counts={},sel=0;
  const hex=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l]},lerp=(a,b,f)=>a+(b-a)*f,se=(c,e)=>Math.sign(c)*Math.pow(Math.abs(c),e);
  // ---- synthetic battery + ground shadow ----
@@ -505,11 +517,11 @@ const Car3D=(()=>{
  }
  function box(g,c,h,n,col,mat,zone,R,C){const e=2/n;grid(g,R,C,(i,j)=>{const et=-Math.PI/2+Math.PI*i/R,w=2*Math.PI*j/C,ce=se(Math.cos(et),e);return [c[0]+h[0]*ce*se(Math.cos(w),e),c[1]+h[1]*se(Math.sin(et),e),c[2]+h[2]*ce*se(Math.sin(w),e)]},c,()=>({c:col,m:mat,z:zone}))}
  // ---- materials of the model ----
- const DEF={c:'#2a2b2e',s:.4,h:30,r:.1},ACC=hex('#2fb35a');
+ const DEF={c:'#2a2b2e',s:.4,h:30,r:.1},ACC=hex('#ffffff');
  const mtab=L=>{const o={};for(const [ids,v] of L)ids.forEach(i=>o[i]=v);return o};
  // chunk: [material, detal, tomon, nuqtalar, indekslar, p, n, i]. Bitta gʻildirak saqlanadi, 4 marta chiziladi
  const MODELS=[
-  {id:'zeekr',name:'Zeekr 7X',eye:[0,1.2,.5],file:'zeekr-ext.txt',file2:'zeekr-int.txt',paint:'#e9ebee',brand:/^Zeekr/i,whx:[-1.548,1.372],lo:[-2.4124999046325684, 0, -1.065493106842041],sc:[7.361196912825108e-05, 2.5537841793266125e-05, 3.251676389481872e-05],ext:[[0,0,0,15,48,0,92,152],[1,0,0,9777,26208,248,58912,98020],[2,0,0,125,441,150436,151188,151688],[3,0,0,2587,6132,152572,168096,178444],[5,0,0,5602,19476,190708,224320,246728],[6,0,0,228,522,285680,287048,287960],[9,0,0,26,72,289004,289160,289264],[1,1,0,17,54,289408,289512,289580],[3,1,0,1848,4665,289688,300776,308168],[5,1,0,579,1587,317500,320976,323292],[6,1,0,512,1620,326468,329540,331588],[1,2,0,14,36,334828,334912,334968],[3,2,0,1987,4281,335040,346964,354912],[5,2,0,702,1887,363476,367688,370496],[6,2,0,404,984,374272,376696,378312],[7,2,0,137,312,380280,381104,381652],[11,2,0,50,66,382276,382576,382776],[5,3,0,838,3615,382908,387936,391288],[3,4,0,1665,4074,398520,408512,415172],[7,4,0,536,1551,423320,426536,428680],[10,4,0,252,567,431784,433296,434304],[3,5,0,604,1446,435440,439064,441480],[7,5,0,223,648,444372,445712,446604],[19,5,0,108,228,447900,448548,448980],[1,6,-1,794,1581,449436,454200,457376],[1,6,1,795,1605,460540,465312,468492],[3,6,-1,184,411,471704,472808,473544],[3,6,1,177,399,474368,475432,476140],[5,6,-1,370,1230,476940,479160,480640],[5,6,1,346,1209,483100,485176,486560],[6,6,-1,107,249,488980,489624,490052],[6,6,1,99,231,490552,491148,491544],[17,6,-1,21,51,492008,492136,492220],[17,6,1,21,51,492324,492452,492536],[1,7,-1,944,2037,492640,498304,502080],[1,7,1,930,2022,506156,511736,515456],[3,7,-1,248,594,519500,520988,521980],[3,7,1,265,615,523168,524760,525820],[5,7,-1,491,1641,527052,530000,531964],[5,7,1,472,1641,535248,538080,539968],[6,7,-1,115,354,543252,543944,544404],[6,7,1,114,348,545112,545796,546252],[9,7,-1,20,45,546948,547068,547148],[9,7,1,20,45,547240,547360,547440],[5,8,-1,171,477,547532,548560,549244],[5,8,1,120,381,550200,550920,551400],[3,9,-1,666,1383,552164,556160,558824],[3,9,1,666,1383,561592,565588,568252],[5,9,-1,93,255,571020,571580,571952],[5,9,1,93,255,572464,573024,573396],[12,9,-1,34,45,573908,574112,574248],[12,9,1,34,45,574340,574544,574680],[18,9,-1,28,87,574772,574940,575052],[18,9,1,30,93,575228,575408,575528],[22,10,0,338,1872,575716,577744,579096],[23,10,0,644,1374,582840,586704,589280],[24,10,0,5312,11364,592028,623900,645148],[25,10,0,763,1887,667876,672456,675508],[26,10,0,144,207,679284,680148,680724],[27,10,0,29,84,681140,681316,681432],[28,10,0,29,84,681600,681776,681892],[1,11,0,458,1335,682060,684808,686640],[3,11,0,886,2148,689312,694628,698172],[5,11,0,859,2913,702468,707624,711060],[6,11,0,222,342,716888,718220,719108],[12,11,0,73,123,719792,720232,720524],[20,11,0,78,123,720772,721240,721552],[21,11,0,121,570,721800,722528,723012],[8,12,0,66,291,724152,724548,724812]],int:[[13,15,0,1973,6906,0,11840,19732],[14,15,0,46225,105498,33544,310896,495796],[15,15,0,3401,6567,706792,727200,740804],[16,15,0,1219,3696,753940,761256,766132]],mt:mtab([
+  {id:'zeekr',name:'Zeekr 7X',eye:[0,1.2,.5],file:'zeekr-ext.txt',file2:'zeekr-int.txt',paint:'#128a40',brand:/^Zeekr/i,whx:[-1.548,1.372],lo:[-2.4124999046325684, 0, -1.065493106842041],sc:[7.361196912825108e-05, 2.5537841793266125e-05, 3.251676389481872e-05],ext:[[0,0,0,15,48,0,92,152],[1,0,0,9777,26208,248,58912,98020],[2,0,0,125,441,150436,151188,151688],[3,0,0,2587,6132,152572,168096,178444],[5,0,0,5602,19476,190708,224320,246728],[6,0,0,228,522,285680,287048,287960],[9,0,0,26,72,289004,289160,289264],[1,1,0,17,54,289408,289512,289580],[3,1,0,1848,4665,289688,300776,308168],[5,1,0,579,1587,317500,320976,323292],[6,1,0,512,1620,326468,329540,331588],[1,2,0,14,36,334828,334912,334968],[3,2,0,1987,4281,335040,346964,354912],[5,2,0,702,1887,363476,367688,370496],[6,2,0,404,984,374272,376696,378312],[7,2,0,137,312,380280,381104,381652],[11,2,0,50,66,382276,382576,382776],[5,3,0,838,3615,382908,387936,391288],[3,4,0,1665,4074,398520,408512,415172],[7,4,0,536,1551,423320,426536,428680],[10,4,0,252,567,431784,433296,434304],[3,5,0,604,1446,435440,439064,441480],[7,5,0,223,648,444372,445712,446604],[19,5,0,108,228,447900,448548,448980],[1,6,-1,794,1581,449436,454200,457376],[1,6,1,795,1605,460540,465312,468492],[3,6,-1,184,411,471704,472808,473544],[3,6,1,177,399,474368,475432,476140],[5,6,-1,370,1230,476940,479160,480640],[5,6,1,346,1209,483100,485176,486560],[6,6,-1,107,249,488980,489624,490052],[6,6,1,99,231,490552,491148,491544],[17,6,-1,21,51,492008,492136,492220],[17,6,1,21,51,492324,492452,492536],[1,7,-1,944,2037,492640,498304,502080],[1,7,1,930,2022,506156,511736,515456],[3,7,-1,248,594,519500,520988,521980],[3,7,1,265,615,523168,524760,525820],[5,7,-1,491,1641,527052,530000,531964],[5,7,1,472,1641,535248,538080,539968],[6,7,-1,115,354,543252,543944,544404],[6,7,1,114,348,545112,545796,546252],[9,7,-1,20,45,546948,547068,547148],[9,7,1,20,45,547240,547360,547440],[5,8,-1,171,477,547532,548560,549244],[5,8,1,120,381,550200,550920,551400],[3,9,-1,666,1383,552164,556160,558824],[3,9,1,666,1383,561592,565588,568252],[5,9,-1,93,255,571020,571580,571952],[5,9,1,93,255,572464,573024,573396],[12,9,-1,34,45,573908,574112,574248],[12,9,1,34,45,574340,574544,574680],[18,9,-1,28,87,574772,574940,575052],[18,9,1,30,93,575228,575408,575528],[22,10,0,338,1872,575716,577744,579096],[23,10,0,644,1374,582840,586704,589280],[24,10,0,5312,11364,592028,623900,645148],[25,10,0,763,1887,667876,672456,675508],[26,10,0,144,207,679284,680148,680724],[27,10,0,29,84,681140,681316,681432],[28,10,0,29,84,681600,681776,681892],[1,11,0,458,1335,682060,684808,686640],[3,11,0,886,2148,689312,694628,698172],[5,11,0,859,2913,702468,707624,711060],[6,11,0,222,342,716888,718220,719108],[12,11,0,73,123,719792,720232,720524],[20,11,0,78,123,720772,721240,721552],[21,11,0,121,570,721800,722528,723012],[8,12,0,66,291,724152,724548,724812]],int:[[13,15,0,1973,6906,0,11840,19732],[14,15,0,46225,105498,33544,310896,495796],[15,15,0,3401,6567,706792,727200,740804],[16,15,0,1219,3696,753940,761256,766132]],mt:mtab([
    [[5],{k:1}],[[1],{c:'#101113',s:.25,h:18,r:.05}],[[3],{c:'#0b0b0d',s:1,h:90,r:.38}],[[0],{c:'#151517',s:.3,h:20,r:.05,z:2}],
    [[2,8,9,17,21],{k:2,c:'#0b0e12',a:.74,s:1.3,h:150,r:.6,z:2}],[[7],{k:2,c:'#c9d4de',a:.25,s:1.6,h:220,r:.7}],
    [[6,26],{c:'#c9ced5',s:1.2,h:90,r:.72}],[[10,12,20],{c:'#f2f6ff',s:.8,h:60,r:.3,e:1.4}],[[11,19],{c:'#c0101c',s:1,h:80,r:.4,e:1.0}],[[18],{c:'#7a0a10',s:1,h:80,r:.4,e:.3}],
@@ -541,10 +553,10 @@ void main(){float kind=vM.w;vec3 V=normalize(uEye-vP);
  float s1=pow(max(dot(N,normalize(L1+V)),0.),shin)*spec,s2=pow(max(dot(N,normalize(L2+V)),0.),shin)*spec*.4;float fr=.04+.96*pow(1.-max(dot(N,V),0.),5.);
  vec3 col=base*(amb+d1*vec3(1.,.97,.93)*.95+d2*vec3(.70,.80,1.)*.35)+vec3(s1+s2);col+=env(reflect(-V,N))*(refl+fr*(refl>.1?.75:.12));
  if(kind>1.5)alpha=clamp(alpha+fr*.35,0.,1.);col+=em;
- if(uSel>.5){vec3 ac=lin(uAcc);if(abs(zone-uSel)<.5){float p=.5+.5*sin(uTime*4.);col=mix(col,ac*(.55+dot(col,vec3(.6))),.62+.14*p)+ac*fr*1.2;alpha=max(alpha,.8);}else col*=.55;}
+ if(uSel>.5){vec3 ac=lin(uAcc);if(abs(zone-uSel)<.5){float p=.5+.5*sin(uTime*4.);col=mix(col,ac*(.42+.72*max(dot(N,L1),0.)+.14*N.y),.9+.04*p);alpha=max(alpha,.92);}else col*=.72;}
  col=clamp((col*(2.51*col+.03))/(col*(2.43*col+.59)+.14),0.,1.);gl_FragColor=vec4(pow(col,vec3(1./2.2)),alpha);}`;
  // ---- camera ----
- const FOV=30*Math.PI/180,HOME={yaw:-.78,pitch:.24,df:1,t:[0,.62,0]};
+ const FOV=30*Math.PI/180,HOME={yaw:-.78,pitch:.24,df:1,t:[0,.74,0]};
  const VIEWS={1:{yaw:-1.15,pitch:.14,df:.8,t:[-1.35,.55,0]},2:{yaw:1.15,pitch:.14,df:.8,t:[1.35,.6,0]},3:{yaw:-1.0,pitch:.42,df:.8,t:[-1.2,.95,0]},4:{yaw:-1.05,pitch:.13,df:.72,t:[-1.7,.75,.15]},
   5:{yaw:1.1,pitch:.18,df:.72,t:[1.7,.95,.15]},6:{yaw:-.45,pitch:.15,df:.82,t:[-.35,.72,.35]},7:{yaw:.4,pitch:.15,df:.82,t:[.55,.72,.35]},8:{yaw:-.6,pitch:.15,df:.75,t:[-1.25,.65,.35]},9:{yaw:-.75,pitch:.16,df:.62,t:[-.75,1.05,.5]},
   10:{yaw:-.5,pitch:.12,df:.75,t:[-1.1,.45,.45]},11:{yaw:1.1,pitch:.24,df:.82,t:[1.5,.95,0]},12:{yaw:-1.05,pitch:.36,df:.75,t:[-.8,1.1,0]},13:{yaw:-.5,pitch:.78,df:.92,t:[.15,.8,0]},14:{yaw:.35,pitch:.1,df:.9,t:[0,.55,0]}};
@@ -565,7 +577,7 @@ void main(){float kind=vM.w;vec3 V=normalize(uEye-vP);
   if(up)for(let c=0;c<4;c++)VP[c*4+1]+=up*VP[c*4+3]; // karta tagida qolmasin
  }
  function resize(){const r=cv.getBoundingClientRect();if(r.width<2)return;W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
-  const fx=2*Math.atan(Math.tan(FOV/2)*W/H);fitD=2.35/Math.sin(Math.min(FOV,fx)/2);kick()}
+  const fx=2*Math.atan(Math.tan(FOV/2)*W/H);fitD=2.62/Math.sin(Math.min(FOV,fx)/2);kick()}
  // ---- GL ----
  function shd(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
  function upF(g){const mk=(a,T,tg=gl.ARRAY_BUFFER)=>{const b=gl.createBuffer();gl.bindBuffer(tg,b);gl.bufferData(tg,new T(a),gl.STATIC_DRAW);return b};return {p:mk(g.p,Float32Array),n:mk(g.n,Float32Array),c:mk(g.c,Float32Array),m:mk(g.m,Float32Array),z:mk(g.z,Float32Array),i:mk(g.i,Uint16Array,gl.ELEMENT_ARRAY_BUFFER),cnt:g.i.length}}
@@ -594,7 +606,7 @@ void main(){float kind=vM.w;vec3 V=normalize(uEye-vP);
   if(!dragging&&!fly){if(Math.abs(cam.vy)>1e-4){cam.yaw+=cam.vy;cam.vy*=.92}else if(!WEAK&&!sel&&!fp&&now-idleAt>3500)cam.yaw+=d*.22}
   let mv=false;for(let k=1;k<NP;k++){const g=sel===k&&!fp?1:0;EX[k]+=(g-EX[k])*Math.min(1,d*6);if(Math.abs(g-EX[k])<.003)EX[k]=g;else mv=true}
   const lt=sel===UND?.42:0;lift+=(lt-lift)*Math.min(1,d*5);if(Math.abs(lt-lift)<.002)lift=lt;
-  {const g=sel&&!fp?.24:0;up+=(g-up)*Math.min(1,d*6);if(Math.abs(g-up)<.002)up=g;else mv=true}
+  {const g=sel&&!fp?.06:0;up+=(g-up)*Math.min(1,d*6);if(Math.abs(g-up)<.002)up=g;else mv=true}
   camUpdate(now);draw(false);placeHots();
   frames++;if(frames<90&&d>.045)slow++;if(frames===90&&slow>45){WEAK=true;if(dpr>1){dpr=1;resize()}}
   if(visible&&!document.hidden&&stage.isConnected&&(dragging||fly||mv||lift>0||Math.abs(cam.vy)>1e-4||(WEAK?now-idleAt<400:sel||now-idleAt<30000)))kick();
@@ -605,11 +617,13 @@ void main(){float kind=vM.w;vec3 V=normalize(uEye-vP);
   const q=proj(bp),el=hotEls[z];el.style.transform=`translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`;el.classList.toggle('dim',best<.12||(sel&&sel!==z));el.classList.toggle('on',sel===z)}}
  function pickAt(cx,cy){const r=cv.getBoundingClientRect(),x=Math.round((cx-r.left)*dpr),y=Math.round((r.bottom-cy)*dpr);camUpdate(performance.now());
   gl.enable(gl.SCISSOR_TEST);gl.scissor(x,y,1,1);draw(true);const px=new Uint8Array(4);gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);gl.disable(gl.SCISSOR_TEST);draw(false);return px[3]>0?Math.floor(px[0]/255*32):0}
+ function nmFit(){let f=60;do{nmEl.style.fontSize=f+'px';f-=3}while(f>27&&nmEl.scrollWidth>nmEl.clientWidth)}
  function cardUI(){
   if(!cardEl)return;
   stage.classList.toggle('picked',!!sel);if(!sel){cardEl.classList.remove('show');return}
   const k=ZK[sel],n=counts[k]||0;
-  cardEl.innerHTML=`<span class="tx"><b>${t('z_'+k)}</b><small>${n?t('found',n):t('none3')}</small></span><button class="btn pri c3go">${t(n?'see3':'ask3')} ›</button><button class="c3x" aria-label="×">${I.close}</button>`;
+  nmEl.textContent=t('z_'+k).replace(/ʻ/g,'‘');nmFit();
+  cardEl.innerHTML=`<span class="tx"><b>${t('z_'+k)}</b><small>${n?t('found',n):t('none3')}</small></span><button class="btn pri c3go">${n?t('k_see',n):t(noP()?'ask':'ask3')}</button><button class="c3x" aria-label="×">${I.close}</button>`;
   cardEl.querySelector('.c3go').onclick=()=>{if(n)onOpen&&onOpen(k);else orderSheet(null,t('z_'+k)+' ('+(car||CM().name)+')')};cardEl.querySelector('.c3x').onclick=()=>select(0);cardEl.classList.add('show');
  }
  function select(z){if(z&&!VIEWS[z])z=0;sel=z;haptic();if(z===INR)needInt();idleAt=performance.now();setView(z?VIEWS[z]:HOME);cardUI();
@@ -649,8 +663,8 @@ void main(){float kind=vM.w;vec3 V=normalize(uEye-vP);
  let wrap,barEl;
  function build(){
   wrap=document.createElement('div');stage=document.createElement('div');stage.className='c3';wrap.appendChild(stage);
-  stage.innerHTML=`<canvas></canvas><div class="c3h"></div><div class="c3hint"></div><div class="c3load">…</div><button class="c3fp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span></span></button><button class="c3r" aria-label="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><div class="c3card"></div>`;
-  cv=stage.querySelector('canvas');hotsEl=stage.querySelector('.c3h');hintEl=stage.querySelector('.c3hint');loadEl=stage.querySelector('.c3load');cardEl=stage.querySelector('.c3card');
+  stage.innerHTML=`<canvas></canvas><div class="c3h"></div><div class="c3nm" aria-hidden="true"></div><div class="c3hint"></div><div class="c3load">…</div><button class="c3fp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span></span></button><button class="c3r" aria-label="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><div class="c3card"></div>`;
+  cv=stage.querySelector('canvas');hotsEl=stage.querySelector('.c3h');hintEl=stage.querySelector('.c3hint');loadEl=stage.querySelector('.c3load');cardEl=stage.querySelector('.c3card');nmEl=stage.querySelector('.c3nm');
   stage.querySelector('.c3r').onclick=()=>{if(fp){fpY=0;fpP=-.1;kick();return}cam.vy=0;select(0)};
   stage.querySelector('.c3fp').onclick=()=>setFP(!fp);
   if(MODELS.length>1){
