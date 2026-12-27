@@ -995,7 +995,11 @@ function openLink(u){if(!u)return;try{if(TG&&/^https:\/\/t\.me\//.test(u)){TG.op
 const tme=h=>{h=String(h||'').trim();if(!h)return '';if(/^https?:\/\//.test(h))return h;return 'https://t.me/'+h.replace(/^@/,'')};
 // Telefon belgisi darhol qoʻngʻiroq oynasini ochadi. Raqam hali namuna boʻlsa (000 00 00), qoʻngʻiroq qilinmaydi
 const telNo=()=>{const n=String(SHOP.phone||'').replace(/[^\d+]/g,'');return n.length>8&&!/0{7}$/.test(n)?n:''};
-function callShop(e){haptic();if(!telNo()){e.preventDefault();toast(t('telNo'));return}setTimeout(()=>{if(!document.hidden)toast(t('telShow',SHOP.phone))},1500)}
+// xotirada eski raqam boʻlsa, avval bazadan yangisini oladi
+async function telFresh(){try{const r=await getJSON('shop?select=phone&id=eq.1');if(r[0]&&r[0].phone)SHOP.phone=r[0].phone}catch(x){}const n=telNo(),a=$('#callb');if(!n){toast(t('telNo'));return}if(a)a.href='tel:'+n;location.href='tel:'+n;setTimeout(()=>{if(!document.hidden)toast(t('telShow',SHOP.phone))},1500)}
+// ilova yopilmay turib qayta ochilsa, maʼlumot yangilanadi
+let seenAt=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden)seenAt=Date.now();else if(Date.now()-seenAt>60000&&state==='ready')loadAll()});
+function callShop(e){haptic();if(!telNo()){e.preventDefault();telFresh();return}setTimeout(()=>{if(!document.hidden)toast(t('telShow',SHOP.phone))},1500)}
 
 function contact(){
  const tel=String(SHOP.phone||'').replace(/[^\d+]/g,'');
