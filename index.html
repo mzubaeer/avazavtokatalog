@@ -377,7 +377,7 @@ q_analog:['Sifati: analog','Качество: аналог'],
  priceMode:['Narxlarni koʻrsatish','Показывать цены'],pShow:['Narx bilan','С ценой'],pAsk:['Soʻrov boʻyicha','По запросу'],
  demoNote:['Mahsulotlar, narxlar va kontaktlar namuna uchun','Товары, цены и контакты — для примера'],
  sample:['Namuna','Пример'],carSet:['Mashina: {0}','Машина: {0}'],langT:['Til: oʻzbekcha','Язык: русский'],
- telShow:['Raqam: {0}','Номер: {0}'],newL:['YANGI','NEW'],choose:['Tanlang','Выберите'],brand:['Marka','Марка'],model:['Model','Модель'],clearCar:['Barcha mashinalar','Все машины'],
+ telNo:['Raqam tez orada qoʻshiladi','Номер скоро добавим'],telShow:['Raqam: {0}','Номер: {0}'],newL:['YANGI','NEW'],choose:['Tanlang','Выберите'],brand:['Marka','Марка'],model:['Model','Модель'],clearCar:['Barcha mashinalar','Все машины'],
  msgOrder:['🛒 Yangi buyurtma','🛒 Новый заказ'],msgReq:['🔎 Detal soʻrovi','🔎 Запрос детали'],client:['Mijoz','Клиент'],tel:['Tel','Тел'],detail:['Detal','Деталь'],count:['Soni','Кол-во'],forCar:['Mashina','Машина'],cmt:['Izoh','Комментарий']
 };
 let lang='uz',theme='dark',car=null,priceMode='show';
@@ -866,7 +866,7 @@ function product(){
   <div class="fits">${p.m.length?p.m.map(m=>`<span${m===car?' class="me"':''}>${esc(m)}</span>`).join(''):`<span class="me">${t('universal')}</span>`}</div>
   <div class="meta" style="margin-top:10px"></div><ul class="feat"><li>${I.star}${p.q==='first'?t('q_first'):p.q==='analog'?t('q_analog'):t('q_orig')}</li><li>${I.shield}${t('warranty')}</li><li>${I.truck}${t('delivery')}</li></ul>
   <div style="height:12px"></div></div>`;
- $('#foot').innerHTML=`<button class="btn sec" id="callb" aria-label="${t('call')}">${I.phone}</button><button class="btn pri" id="ordb">${t(noP()?'ask':'order')}</button>`;
+ $('#foot').innerHTML=`<a class="btn sec" id="callb" href="tel:${telNo()}" style="color:inherit" aria-label="${t('call')}">${I.phone}</a><button class="btn pri" id="ordb">${t(noP()?'ask':'order')}</button>`;
  $('#callb').onclick=callShop;
  const ae=$('#aedit');if(ae)ae.onclick=()=>adminEdit(p.id);
  $('#ordb').onclick=()=>orderSheet(p);
@@ -993,7 +993,9 @@ function ordersV(){
 
 function openLink(u){if(!u)return;try{if(TG&&/^https:\/\/t\.me\//.test(u)){TG.openTelegramLink(u);return}}catch(e){}window.open(u,'_blank')}
 const tme=h=>{h=String(h||'').trim();if(!h)return '';if(/^https?:\/\//.test(h))return h;return 'https://t.me/'+h.replace(/^@/,'')};
-function callShop(){toast(t('telShow',SHOP.phone))}
+// Telefon belgisi darhol qoʻngʻiroq oynasini ochadi. Raqam hali namuna boʻlsa (000 00 00), qoʻngʻiroq qilinmaydi
+const telNo=()=>{const n=String(SHOP.phone||'').replace(/[^\d+]/g,'');return n.length>8&&!/0{7}$/.test(n)?n:''};
+function callShop(e){haptic();if(!telNo()){e.preventDefault();toast(t('telNo'));return}setTimeout(()=>{if(!document.hidden)toast(t('telShow',SHOP.phone))},1500)}
 
 function contact(){
  const tel=String(SHOP.phone||'').replace(/[^\d+]/g,'');
